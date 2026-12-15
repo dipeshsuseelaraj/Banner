@@ -16,6 +16,21 @@
 		<app.runtime>4.13.2</app.runtime>
 		<mule.maven.plugin.version>4.10.4</mule.maven.plugin.version>
 	</properties>
+		<!-- Publish the deployable Mule application artifact to Anypoint Exchange v3. -->
+	<distributionManagement>
+		<repository>
+			<id>anypoint-exchange-v3</id>
+			<name>Anypoint Exchange</name>
+			<url>https://maven.anypoint.mulesoft.com/api/v3/organizations/08c18591-eb8d-4d61-b28f-011a2bcb2a1b/maven</url>
+			<layout>default</layout>
+		</repository>
+		<snapshotRepository>
+			<id>anypoint-exchange-v3</id>
+			<name>Anypoint Exchange Snapshots</name>
+			<url>https://maven.anypoint.mulesoft.com/api/v3/organizations/08c18591-eb8d-4d61-b28f-011a2bcb2a1b/maven</url>
+			<layout>default</layout>
+		</snapshotRepository>
+	</distributionManagement>
 
 	<build>
 		<plugins>
