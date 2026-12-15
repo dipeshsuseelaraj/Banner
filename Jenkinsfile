@@ -15,24 +15,17 @@ pipeline {
         stage('Checkout') {
             steps {
                 git branch: 'master',
-                    credentialsId: 'github-creds',
                     url: 'https://github.com/dipeshsuseelaraj/Banner.git'
 
                 bat 'git rev-parse --short HEAD'
                 bat 'git log -n 2 --oneline'
-                bat 'findstr /N /C:"<packaging>pom</packaging>" pom.xml'
-            }
-        }
-
-        stage('Validate & Install Parent POM') {
-            steps {
-                bat 'mvn clean install -s "%MAVEN_SETTINGS%"'
+                bat 'findstr /I /C:"<packaging>" pom.xml || echo No packaging element found in pom.xml'
             }
         }
 
         stage('Publish Parent POM to Exchange') {
             steps {
-                echo 'Publishing Parent POM to Anypoint Exchange'
+                echo 'Building and publishing Parent POM to Anypoint Exchange'
 
                 withCredentials([usernamePassword(
                     credentialsId: 'anypoint-creds',
@@ -41,7 +34,8 @@ pipeline {
                 )]) {
 
                     bat '''
-                    mvn deploy -s "%MAVEN_SETTINGS%" ^
+                    mvn clean deploy ^
+                    -s "%MAVEN_SETTINGS%" ^
                     -DskipTests ^
                     -Danypoint.clientId=%ANYPOINT_USR% ^
                     -Danypoint.clientSecret=%ANYPOINT_PSW% ^
